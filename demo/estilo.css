@@ -75,7 +75,7 @@ h3{font-size:17px;margin-bottom:9px}
 dl div{display:grid;grid-template-columns:8.500em minmax(0,1fr);gap:10px;border-bottom:1px solid var(--linha);padding:7px 0}
 dt{color:var(--ink2)}dd{font-weight:600;overflow-wrap:anywhere}
 .docs li{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--linha);padding:7px 0;font-weight:600}
-.docs em{margin-left:auto;font-style:normal;font-weight:700;font-size:15px;color:var(--ok)}.docs .falta{color:var(--alerta)}
+.docs em{flex:none;margin-left:auto;font-style:normal;font-weight:700;font-size:15px;color:var(--ok)}.docs .falta{color:var(--alerta)}
 .notas li{padding:9px 13px;background:var(--papel2);border-radius:10px;margin-bottom:8px}.notas.trava li{background:var(--alertabg)}
 .vazio{color:var(--ink2)}
 .novo{animation:novo 2.600s ease-out}@keyframes novo{0%,35%{background:#ffd84a;color:#12161f;box-shadow:0 0 0 5px #ffd84a}}
