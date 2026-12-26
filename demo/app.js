@@ -1,5 +1,5 @@
 /* Tela da demonstração: a conversa do cliente de um lado e o painel da equipe do outro (no celular, em duas abas).
-   As conversas prontas ficam em roteiro.js. A conversa livre com a IA fica em ia.js, só na versão do claude.ai. */
+   As conversas prontas ficam em roteiro.js. A conversa livre com a IA fica em ia.js. */
 (function (g) {
   "use strict";
   const A = g.Agente, D = g.Documentos, { CONVERSAS, aplicar } = g.Roteiro, $ = (id) => document.getElementById(id);
@@ -37,7 +37,7 @@
     $("msgs").innerHTML = '<p class="convite">Você é o cliente.<br>O que quer resolver?</p>';
     rodape(`<div class="exemplos">${CONVERSAS.map((c, i) => `<button type="button" data-i="${i}">${esc(c.chamada)}</button>`).join("")}</div>
       ${livre ? "" : "<p>Conversas de exemplo. No sistema, quem responde é a IA.</p>"}`);
-    livre?.formulario("Ou escreva do seu jeito, e a IA responde.");
+    livre?.convidar();
     aba("chat"); painel(); $("msgs").scrollTop = 0;
   }
   function abrir(manter) {
@@ -107,7 +107,7 @@
   function desenharRegras() {
     const etiqueta = { confirmar: '<em class="c">A confirmar.</em>', fonte: "<em>Fonte oficial.</em>", escopo: "" }, valor = (r) => r.tipo === "valor";
     const item = (r) => `<div class="regra">${valor(r) ? `<label for="r-${r.id}">${esc(r.rotulo)}</label><input id="r-${r.id}" data-id="${r.id}" inputmode="decimal" value="${esc(A.moeda(r.valor))}">`
-      : livre ? `<label for="r-${r.id}">${esc(r.rotulo)}</label><textarea id="r-${r.id}" data-id="${r.id}" rows="2">${esc(r.valor)}</textarea>` : `<h3>${esc(r.rotulo)}</h3><p>${esc(r.valor)}.</p>`}<small>${etiqueta[r.situacao]} ${esc(r.nota)}</small></div>`;
+      : livre?.editaTexto ? `<label for="r-${r.id}">${esc(r.rotulo)}</label><textarea id="r-${r.id}" data-id="${r.id}" rows="2">${esc(r.valor)}</textarea>` : `<h3>${esc(r.rotulo)}</h3><p>${esc(r.valor)}.</p>`}<small>${etiqueta[r.situacao]} ${esc(r.nota)}</small></div>`;
     $("regras").innerHTML = `<p class="vazio">Mude um valor e comece uma conversa: o assistente passa a usar o novo.</p>${regras.filter(valor).map(item).join("")}${regras.filter((r) => !valor(r)).map(item).join("")}`;
   }
 
@@ -142,7 +142,7 @@
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.i) comecar(+b.dataset.i);
     else if (b.id === "proxima") enviar();
-    else if (b.id === "outro") voltar();
+    else if (b.id === "outro" || b.id === "inicio") voltar();
     else if (b.id === "ver-painel") { sub("ficha"); aba("painel"); $("ficha").scrollTop = 0; }
   });
   $("humano").onsubmit = (e) => { e.preventDefault(); const t = $("texto-humano").value.trim(); if (!t) return; $("texto-humano").value = ""; falar("atendente", t); aba("chat"); };
