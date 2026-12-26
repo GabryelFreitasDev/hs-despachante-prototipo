@@ -59,7 +59,7 @@ body:not([data-tela=inicio]) #capa{display:none}
 .barra{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;background:#0b45b5;color:#fff;padding:15px 20px}
 .barra b{font-size:18px}.barra span{background:#ffc933;color:#14171d;border-radius:14px;padding:3px 12px;font-size:15px;font-weight:700}
 .ficha{flex:1;overflow-y:auto;scrollbar-width:thin;padding:20px 20px 12px}
-.ficha h2{font-size:27px;line-height:1.15;font-weight:800}
+.ficha h2{font-size:27px;line-height:1.15;font-weight:800;outline:0}
 .ficha h2+p{color:var(--ink2)}
 .carro{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:12px 0 0;font-weight:600}
 .placa{width:148px;border:3px solid #14171d;border-radius:9px;background:#fff;color:#14171d;overflow:hidden;text-align:center}
