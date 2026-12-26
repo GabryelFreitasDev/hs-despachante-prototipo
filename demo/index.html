@@ -2,83 +2,38 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Pré-atendente HS Despachante</title>
-<meta name="claude:search" content="Demonstração de um pré-atendente de WhatsApp para despachante. A pessoa escolhe entre seis conversas de cliente, toca nas respostas para conduzir o atendimento e vê o painel da equipe se preencher com ficha, placa, documentos lidos e resumo. Permite assumir a conversa e editar regras e valores. Também conhecida como simulador de atendimento, chatbot ou agente de WhatsApp.">
+<title>Assistente de WhatsApp HS Despachante</title>
+<meta name="claude:search" content="Demonstração simples de um assistente de WhatsApp para despachante. A pessoa escolhe um pedido de cliente, toca nas respostas para seguir a conversa e, no fim, vê o que a equipe recebe: dados, documentos que chegaram e o que falta fazer. Também conhecida como simulador de atendimento, chatbot ou agente de WhatsApp.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=2cd04092">
+<link rel="stylesheet" href="estilo.css?v=0ef0bdf0">
 </head>
-<body>
-<header>
-  <div class="w">
-    <div class="abre">
-      <div><h1>Do “oi” do cliente ao atendimento pronto para a equipe</h1>
-      <p>Escolha como o cliente chega e toque nas respostas para conduzir a conversa. O painel da equipe se preenche sozinho.</p></div>
-      <div class="controles"><button class="b" id="assistir" type="button" aria-pressed="false">Assistir sozinho</button><button class="b" id="recomecar" type="button">Recomeçar</button></div>
+<body data-tela="inicio">
+<main>
+  <section id="capa">
+    <h1>O assistente atende no WhatsApp.<br>A equipe só conclui.</h1>
+    <p>Escolha o que o cliente quer e veja a conversa acontecer.</p>
+    <ol id="etapas">
+      <li>O cliente chama no WhatsApp</li>
+      <li>O assistente pergunta e recebe os documentos</li>
+      <li>A equipe recebe tudo organizado</li>
+    </ol>
+  </section>
+
+  <section id="celular" aria-label="Conversa no WhatsApp">
+    <div class="topo">
+      <button id="voltar" type="button" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="logo" aria-hidden="true">HS</span>
+      <div><b>HS Despachante – Jura</b><small>Assistente virtual</small></div>
     </div>
-    <div id="cenas" role="group" aria-label="Escolha uma conversa"></div>
-  </div>
-</header>
-
-<nav class="abas" role="tablist" aria-label="Telas"><div>
-  <button id="aba-chat" type="button" role="tab" aria-selected="true">Celular do cliente</button>
-  <button id="aba-painel" type="button" role="tab" aria-selected="false">Painel da equipe<span id="aviso-painel" hidden></span></button>
-</div></nav>
-
-<main id="palco" data-aba="chat">
-  <section id="celular" aria-label="Celular do cliente">
-    <div class="topo"><span class="logo" aria-hidden="true">HS</span><div><b>HS Despachante – Jura</b><small id="presenca"></small></div></div>
     <div id="msgs" role="log" aria-live="polite" tabindex="0" aria-label="Mensagens"></div>
-    <div id="acoes"></div>
-    <div id="anexos" hidden><p>Escolha um ou mais documentos fictícios.</p><ul></ul></div>
-    <form id="envio" hidden>
-      <button id="anexar" class="icone" type="button" aria-label="Anexar documento" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M21 11.500 12.500 20a5.500 5.500 0 0 1-8-8L13 3.700a3.700 3.700 0 0 1 5.300 5.300L10 17.300a1.800 1.800 0 0 1-2.600-2.600L15 7"/></svg></button>
-      <textarea id="texto" rows="1" placeholder="Escreva como cliente" aria-label="Mensagem do cliente"></textarea>
-      <button id="enviar" class="icone p" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
-    </form>
+    <div id="acao"></div>
   </section>
 
-  <section id="painel" aria-label="Painel da equipe">
-    <div class="barra"><h2>Painel da equipe</h2>
-      <div class="sub" role="tablist" aria-label="Painel"><button id="sub-atendimento" type="button" role="tab" aria-selected="true">Atendimentos</button><button id="sub-regras" type="button" role="tab" aria-selected="false">Regras e valores</button></div>
-    </div>
-    <div class="corpo" id="atendimento">
-      <aside aria-label="Fila de atendimentos"><p id="contagem"></p><ul id="fila"></ul></aside>
-      <div id="detalhe"></div>
-    </div>
-    <div class="corpo" id="regras" hidden><div><p class="nota" id="nota-regras">Mude um valor e recomece uma conversa: a resposta do agente acompanha a tabela. No sistema, a sua equipe edita isso sem depender de programador.</p><ul class="regras"></ul></div></div>
-    <form id="humano" hidden><input id="texto-humano" placeholder="Responder como atendente" aria-label="Resposta do atendente" autocomplete="off"><button class="b p">Enviar</button></form>
-  </section>
+  <section id="equipe" aria-label="Painel da equipe" hidden></section>
 </main>
-<div class="w rodape"><p id="modo">Pessoas e documentos são fictícios. As conversas foram escritas para esta demonstração. No sistema, quem responde é a IA.</p></div>
-
-<section class="claro"><div class="w">
-  <h2>O que você me pediu, na prática</h2>
-  <ul id="pedidos"></ul>
-</div></section>
-
-<section class="claro"><div class="w">
-  <h2>O que muda quando virar sistema</h2>
-  <div class="muda" role="table" aria-label="Diferenças entre a demonstração e o sistema">
-    <div role="row"><b role="columnheader">Nesta demonstração</b><b role="columnheader">No sistema</b></div>
-    <div role="row"><span role="cell">Seis conversas prontas</span><span role="cell">A IA entende o que cada cliente escreve e responde na hora</span></div>
-    <div role="row"><span role="cell">Uma página na internet</span><span role="cell">O WhatsApp do HS Despachante e um painel para a equipe</span></div>
-    <div role="row"><span role="cell">Documentos fictícios</span><span role="cell">Fotos e PDFs dos clientes, organizados por atendimento</span></div>
-    <div role="row"><span role="cell">Regras e valores a confirmar</span><span role="cell">A sua tabela, que você atualiza quando quiser</span></div>
-  </div>
-</div></section>
-
-<section class="convite"><div class="w">
-  <div><h2>Faltam as suas respostas</h2><p>Algumas regras e valores daqui ainda dependem de você. Com o questionário respondido, eu monto a proposta com escopo, preço e etapas.</p></div>
-  <a class="b" href="https://gabryelfreitasdev.github.io/hs-despachante-prototipo/questionario/">Responder o questionário</a>
-</div></section>
-
-<dialog id="ver"><button type="button" class="b" id="fechar">Fechar</button><img alt=""><p>O amarelo marca o que o agente leu.</p></dialog>
-
-<script src="agente.js?v=680e24d8"></script>
-<script src="documentos.js?v=37e319ce"></script>
-<script src="roteiro.js?v=ddc5107a"></script>
-<script src="app.js?v=82073356"></script>
+<script src="roteiro.js?v=0fb82825"></script>
+<script src="app.js?v=6a832669"></script>
 </body>
 </html>
