@@ -92,7 +92,7 @@ h3{font-size:21px;line-height:1.3;font-weight:700;text-wrap:pretty}
 <section id="enviar">
   <div class="faixa"><div class="w"><h2>Enviar as respostas</h2><p>Nada é enviado sozinho. Suas marcações ficam guardadas só neste aparelho até você copiar e mandar.</p></div></div>
   <div class="w" id="fim">
-    <label class="solto" for="obs">Algo importante que não perguntamos?<textarea class="campo" id="obs" rows="2"></textarea></label>
+    <label class="solto" for="obs">Algo importante que eu não perguntei?<textarea class="campo" id="obs" rows="2"></textarea></label>
     <label class="solto" for="nome">Quem respondeu?<input class="campo" id="nome" autocomplete="name"></label>
     <div id="faltam" hidden><b>Perguntas sem resposta.</b> Pode enviar assim mesmo.<div></div></div>
     <div class="botoes"><button class="b p" id="copiar" type="button">Copiar respostas</button><a class="b" id="zap" target="_blank" rel="noopener" href="https://wa.me/">Abrir no WhatsApp</a><button class="b" id="apagar" type="button">Apagar tudo</button></div>
@@ -105,7 +105,7 @@ h3{font-size:21px;line-height:1.3;font-weight:700;text-wrap:pretty}
 {
 // Opção: [código, texto, detalhe]. O código identifica a resposta salva, então não mude depois de enviar o link.
 const GRUPOS = [
-  { id: "regras", titulo: "Regras dos serviços", texto: "Alguns pontos do escopo diferem das fontes oficiais. Queremos saber como funciona na prática de vocês.", perguntas: [
+  { id: "regras", titulo: "Regras dos serviços", texto: "Alguns pontos do escopo diferem das fontes oficiais. Quero saber como funciona na prática de vocês.", perguntas: [
     { id: "assinatura", tema: "Assinatura da ATPV-e", prio: 1, multi: 1, p: "Por onde vocês indicam que o cliente assine a ATPV-e?",
       c: ["Desde 26/11/2026, a ATPV-e exige assinatura eletrônica. Firma em cartório vale para o recibo antigo e algumas exceções", "guia do Detran-PR", "https://www.parana.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-11/guia_-_portaria_1.913.2026.pdf"],
       ops: [["cnh", "Aplicativo CNH do Brasil", "Com a conta gov.br"], ["icp", "Certificado digital e-CPF", "ICP-Brasil"], ["cartorio", "Cartório ou e-Notariado"], ["plataforma", "Plataforma credenciada"], ["equipe", "A equipe orienta caso a caso"]] },
@@ -150,7 +150,7 @@ const GRUPOS = [
       c: ["O escopo pede atendimento humanizado, sem parecer um robô, mas não diz se o cliente é avisado. A IA prevista para o projeto exige avisar, no início, que não é uma pessoa. Depois do aviso, a conversa continua natural", "regra, em inglês", "https://www.anthropic.com/legal/aup"],
       ops: [["assistente", "Assistente virtual do HS Despachante – Jura"], ["nome", "Assistente virtual com nome próprio", "Escreva o nome abaixo"], ["pessoa", "Preferimos que pareça uma pessoa", "Não é possível com a IA prevista. Marque para conversarmos"]],
       extras: [["nome", "Nome do assistente, se tiver"]] },
-    { id: "volume", tema: "Atendimentos por mês", prio: 1, p: "Quantos atendimentos vocês fazem por mês no WhatsApp?",
+    { id: "volume", tema: "Atendimentos por mês", prio: 1, p: "Quantos atendimentos vocês fazem por mês no WhatsApp?", c: ["É para estimar os gastos com a IA. Pode ser um número aproximado."],
       ops: [["100", "Até 100"], ["300", "De 101 a 300"], ["1000", "De 301 a 1.000"], ["mais", "Mais de 1.000"]] },
     { id: "pessoas", tema: "Pessoas no atendimento", prio: 1, p: "Quantas pessoas atendem no WhatsApp?",
       ops: [["1", "1 pessoa"], ["3", "2 ou 3"], ["6", "De 4 a 6"], ["mais", "Mais de 6"]] },
@@ -161,12 +161,13 @@ const GRUPOS = [
       ops: [["atende", "Atende e avisa quando a equipe volta"], ["avisa", "Só informa o horário"]] },
     { id: "numero", tema: "Número de WhatsApp", prio: 1, p: "O agente vai usar o número de WhatsApp atual?",
       ops: [["atual", "Sim, o número atual"], ["novo", "Não, um número novo"], ["decidir", "Ainda não decidimos"]] },
-    { id: "painel", tema: "Painel no computador", prio: 1, p: "A equipe pode atender por um painel no computador, em vez do celular?",
-      ops: [["sim", "Sim"], ["dois", "Sim, se também funcionar no celular"], ["nao", "Não, precisa ser no aplicativo do WhatsApp"]] },
+    { id: "painel", tema: "Painel no celular", prio: 1, p: "Vocês querem que o painel da equipe funcione também no celular?",
+      c: ["A equipe vai atender por um painel próprio, separado do aplicativo do WhatsApp. Por mim, ele precisa funcionar no celular."],
+      ops: [["ambos", "Sim, no celular e no computador"], ["celular", "Só no celular"], ["computador", "Só no computador"]] },
     { id: "outros", tema: "Outros pedidos frequentes", multi: 1, p: "Que outros pedidos aparecem muito?",
       ops: [["licenciamento", "Licenciamento"], ["multas", "Multas e recursos"], ["cnh", "CNH"], ["comunicado", "Comunicado de venda"], ["nenhum", "Nenhum outro"]] },
     { id: "manter", tema: "Quem atualiza preços e regras", p: "Quem vai manter os preços e as regras atualizados?",
-      ops: [["dono", "O responsável pelo escritório"], ["equipe", "Alguém da equipe"], ["nos", "Preferimos que vocês atualizem"]] },
+      ops: [["dono", "O responsável pelo escritório"], ["equipe", "Alguém da equipe"], ["nos", "Preferimos que você atualize"]] },
   ] },
 ];
 const $ = (id) => document.getElementById(id), CHAVE = "questionario-hs-v1";
