@@ -9,7 +9,7 @@
   const MENSAGEM_SEGURA =
     "Essa parte eu preciso confirmar com a nossa equipe antes de te passar, para não te informar nada errado. Já deixei anotado aqui.";
 
-  // situacao: "fonte" = conferido em fonte oficial; "confirmar" = depende da resposta do cliente
+  // situacao: "fonte" = conferido em fonte oficial; "escopo" = veio do escopo do cliente; "confirmar" = depende da resposta dele
   const REGRAS_INICIAIS = [
     { id: "valor_transferencia", tipo: "valor", valor: 550, situacao: "confirmar",
       rotulo: "Transferência de veículo do Paraná sem financiamento",
@@ -30,6 +30,22 @@
       nota: "O Detran-PR pede também CNPJ, documento do representante e comprovante de poderes." },
     { id: "debitos", tipo: "texto", valor: "Débitos impeditivos precisam estar quitados para transferir", situacao: "fonte",
       rotulo: "Débitos", nota: "Site do Detran-PR." },
+    { id: "docs_0km", tipo: "texto", valor: "Nota fiscal, documento pessoal e comprovante de endereço. Para empresa, nota fiscal e contrato social", situacao: "escopo",
+      rotulo: "Documentos do primeiro emplacamento", nota: "Do seu escopo." },
+    { id: "vistoria_0km", tipo: "texto", valor: "Carros e motos não precisam. Caminhões, reboques e carretas: a equipe confirma", situacao: "confirmar",
+      rotulo: "Vistoria no primeiro emplacamento", nota: "Carro e moto conferem com o Detran-PR. Falta confirmar os demais." },
+    { id: "valor_0km", tipo: "texto", valor: "Sem valor cadastrado. A equipe faz o orçamento", situacao: "confirmar",
+      rotulo: "Preço do primeiro emplacamento", nota: "Depende de placas, instalação e escolha da combinação." },
+    { id: "escolha_placa", tipo: "valor", valor: 150, situacao: "confirmar",
+      rotulo: "Escolha da combinação da placa", nota: "Falta saber se é taxa, honorário ou a soma." },
+    { id: "consulta_debitos", tipo: "texto", valor: "Sem custo para veículo do Paraná. Outros estados vão direto para a equipe", situacao: "escopo",
+      rotulo: "Consulta de débitos", nota: "Do seu escopo." },
+    { id: "guia", tipo: "valor", valor: 10, situacao: "confirmar",
+      rotulo: "Emissão de guias, a partir de", nota: "Falta saber como o preço muda com a quantidade." },
+    { id: "docs_crv", tipo: "texto", valor: "Placa, documento pessoal do proprietário, declaração assinada e vistoria. Terceiro apresenta procuração", situacao: "confirmar",
+      rotulo: "Documentos da 2ª via de CRV", nota: "O Detran-PR lista também endereço e débitos quitados." },
+    { id: "valor_crv", tipo: "texto", valor: "Sem preço fechado. Depende de financiamento, município de registro e onde o proprietário mora", situacao: "escopo",
+      rotulo: "Preço da 2ª via de CRV", nota: "Do seu escopo." },
   ];
 
   const CAMPOS = [
@@ -45,6 +61,12 @@
     ["vendedor", "Vendedor"],
     ["comprador", "Comprador"],
     ["valor_venda", "Valor da venda"],
+    ["proprietario", "Proprietário"],
+    ["procuracao", "Procuração"],
+    ["nota_fiscal", "Nota fiscal"],
+    ["escolha_placa", "Escolha de placa"],
+    ["placas", "Placas e instalação"],
+    ["guias", "Guias"],
     ["financiamento", "Financiamento"],
     ["vistoria", "Vistoria"],
   ];
