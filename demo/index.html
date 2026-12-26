@@ -2,38 +2,39 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Assistente de WhatsApp HS Despachante</title>
-<meta name="claude:search" content="Demonstração simples de um assistente de WhatsApp para despachante. A pessoa escolhe um pedido de cliente, toca nas respostas para seguir a conversa e, no fim, vê o que a equipe recebe: dados, documentos que chegaram e o que falta fazer. Também conhecida como simulador de atendimento, chatbot ou agente de WhatsApp.">
+<title>Demonstração do pré-atendente</title>
+<meta name="claude:search" content="Demonstração de um assistente de WhatsApp para despachante. De um lado, a conversa do cliente, com exemplos de transferência, emplacamento, débitos e 2ª via. Do outro, o painel da equipe com placa, dados, documentos e resumo se preenchendo. Permite mudar valores e assumir a conversa. Também conhecida como simulador de atendimento, chatbot ou agente de WhatsApp.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="estilo.css?v=a7e204d2">
+<link rel="stylesheet" href="estilo.css?v=6c98a26f">
 </head>
-<body data-tela="inicio">
+<body data-aba="chat">
+<header>
+  <h1>Demonstração do pré-atendente</h1>
+  <p>Converse como se fosse o cliente e veja o painel da equipe se preencher. Pessoas e documentos são fictícios.</p>
+</header>
+<nav role="tablist" aria-label="Telas">
+  <button id="aba-chat" type="button" role="tab" aria-selected="true" aria-controls="chat">Conversa</button>
+  <button id="aba-painel" type="button" role="tab" aria-selected="false" aria-controls="painel">Painel da equipe<span id="aviso-painel" hidden></span></button>
+</nav>
 <main>
-  <section id="capa">
-    <h1>O assistente atende no WhatsApp.<br>A equipe só conclui.</h1>
-    <p>Escolha o que o cliente quer e veja a conversa acontecer.</p>
-    <ol id="etapas">
-      <li>O cliente chama no WhatsApp</li>
-      <li>O assistente pergunta e recebe os documentos</li>
-      <li>A equipe recebe tudo organizado</li>
-    </ol>
-  </section>
-
-  <section id="celular" aria-label="Conversa no WhatsApp">
-    <div class="topo">
-      <button id="voltar" type="button" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <span class="logo" aria-hidden="true">HS</span>
-      <div><b>HS Despachante – Jura</b><small>Assistente virtual</small></div>
-    </div>
+  <section id="chat" aria-label="Conversa do cliente">
+    <div class="topo"><span class="avatar" aria-hidden="true">HS</span><div><b>HS Despachante – Jura</b><small id="presenca">Assistente virtual</small></div><button id="recomecar" type="button" hidden>Recomeçar</button></div>
     <div id="msgs" role="log" aria-live="polite" tabindex="0" aria-label="Mensagens"></div>
     <div id="acao"></div>
   </section>
-
-  <section id="equipe" aria-label="Painel da equipe" hidden></section>
+  <section id="painel" aria-label="Painel da equipe">
+    <div class="topo"><div><h2>Painel da equipe</h2><small id="estado"></small></div><button id="assumir" type="button" hidden>Assumir conversa</button></div>
+    <div class="sub" role="tablist" aria-label="Painel"><button id="sub-ficha" type="button" role="tab" aria-selected="true" aria-controls="ficha">Atendimento</button><button id="sub-regras" type="button" role="tab" aria-selected="false" aria-controls="regras">Regras e valores</button></div>
+    <div class="rolagem" id="ficha"></div>
+    <div class="rolagem" id="regras" hidden></div>
+    <form id="humano" hidden><textarea id="texto-humano" rows="1" placeholder="Responder ao cliente" aria-label="Resposta da equipe ao cliente"></textarea><button class="b">Enviar</button></form>
+  </section>
 </main>
-<script src="roteiro.js?v=0fb82825"></script>
-<script src="app.js?v=6a832669"></script>
+<script src="agente.js?v=680e24d8"></script>
+<script src="documentos.js?v=37e319ce"></script>
+<script src="roteiro.js?v=7f6b98d9"></script>
+<script src="app.js?v=0b7dc960"></script>
 </body>
 </html>
