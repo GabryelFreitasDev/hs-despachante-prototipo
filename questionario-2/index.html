@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Segundo questionário do agente de WhatsApp</title>
+<meta name="claude:search" content="Segundo questionário para o agente de WhatsApp do HS Despachante – Jura. A pessoa marca opções prontas ou escreve em Outro sobre a rotina da equipe, regras dos serviços, valores e prazos, acompanha quantas já respondeu e, no final, copia as respostas para mandar por mensagem. Também conhecido como formulário, briefing ou pesquisa com o cliente.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--azul:light-dark(#0b45b5,#0a2f80);--bg:light-dark(#fff,#0d1320);--opcao:light-dark(#f2f1ed,#1a2335);--ink:light-dark(#12161f,#eef1f6);--ink2:light-dark(#525a6a,#aab4c6);
+--linha:light-dark(#dddad2,#2b3549);--forte:light-dark(#0b45b5,#8db4ff);--marca:light-dark(#0b45b5,#2f6bea);--alerta:light-dark(#c2310f,#ff9a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:57px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ff8a00;outline-offset:2px}
+.w{width:min(100% - 32px,1000px);margin-inline:auto}
+[hidden]{display:none!important}
+
+header{background:var(--azul);color:#fff;padding:clamp(28px,5vw,56px) 0 clamp(24px,4vw,44px)}
+header .w{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;justify-content:space-between}
+header .w>div:first-child{flex:1 1 380px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+header p{margin-top:14px;max-width:58ch}header a{color:inherit}
+.placa{flex:none;width:min(100%,290px);background:#fff;color:#14171d;border:4px solid #14171d;border-radius:14px;overflow:hidden;text-align:center}
+.placa span{display:block;background:#1f63e0;color:#fff;font-weight:700;line-height:32px;font-size:16px}
+.placa strong{display:block;font-size:64px;line-height:1;font-weight:800;padding:16px 0 8px}
+
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--linha)}
+nav .w{display:flex;align-items:center;gap:6px 22px;min-height:56px}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;line-height:44px}
+nav a:hover{color:var(--forte)}
+nav output{margin-left:auto;font-weight:700;color:var(--forte);white-space:nowrap}
+#barra{position:absolute;left:0;bottom:-2px;height:4px;width:0;background:var(--forte);transition:width .25s}
+@media(prefers-reduced-motion:reduce){#barra{transition:none}}
+
+.faixa{background:var(--azul);color:#fff;padding:26px 0}
+.faixa h2{font-size:clamp(26px,3.6vw,36px);line-height:1.1;font-weight:800}
+.faixa p{margin-top:6px;max-width:64ch}
+.q{display:grid;grid-template-columns:56px minmax(0,1fr);padding:34px 0;border-bottom:1px solid var(--linha)}
+.q:last-child{border:0}
+.n{font-size:30px;line-height:1.05;font-weight:800;color:var(--forte)}
+h3{font-size:21px;line-height:1.3;font-weight:700;text-wrap:pretty}
+.ctx{color:var(--ink2);margin-top:6px;max-width:68ch}.ctx a{color:var(--forte)}
+.dica{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;color:var(--ink2);margin-top:8px}
+.dica b{color:var(--alerta)}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.op{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;min-height:52px;border-radius:12px;background:var(--opcao);cursor:pointer;font-weight:600;line-height:1.35}
+.op:hover{box-shadow:inset 0 0 0 2px var(--linha)}
+.op small{display:block;font-size:15px;font-weight:400;margin-top:2px;opacity:.85}
+.op input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--ink2);border-radius:6px;background:var(--bg);display:grid;place-items:center}
+.op input[type=radio]{border-radius:50%}
+.op:has(:checked){background:var(--marca);color:#fff}
+.op input:checked{border-color:#fff;background:#fff}
+.op input:checked::after{content:"";width:12px;height:12px;border-radius:3px;background:#0b45b5}
+.op input[type=radio]:checked::after{border-radius:50%}
+.op:has(:focus-visible){outline:3px solid #ff8a00;outline-offset:2px}.op input:focus-visible{outline:0}
+.ops .campo{grid-column:1/-1}
+.campo{width:100%;min-height:50px;border:2px solid var(--linha);border-radius:12px;background:var(--bg);padding:11px 14px;resize:vertical;field-sizing:content}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:14px;align-items:end}
+.extras label,.solto{display:grid;gap:4px;font-weight:600;font-size:16px;line-height:1.3}
+.limpar{justify-self:start;background:none;border:0;padding:0;min-height:44px;color:var(--ink2);text-decoration:underline;cursor:pointer;font-size:15px}
+
+#fim{padding:32px 0 64px;display:grid;gap:22px}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;min-height:52px;padding:10px 24px;border:0;border-radius:12px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--opcao);color:var(--ink)}
+.b.p{background:var(--marca);color:#fff}
+#faltam a{display:inline-grid;place-items:center;min-width:44px;height:44px;margin:6px 6px 0 0;border-radius:10px;background:var(--opcao);color:var(--forte);font-weight:700;text-decoration:none}
+#previa{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--opcao);border-radius:12px;padding:18px 20px;margin:0;font:16px/1.5 inherit;font-family:inherit}
+@media(max-width:640px){
+ .ops{grid-template-columns:minmax(0,1fr)}
+ .q{grid-template-columns:minmax(0,1fr);gap:6px;padding:28px 0}
+ nav .w{gap:14px}nav a{font-size:15px}nav output{font-size:15px}
+ .placa{width:200px}.placa strong{font-size:44px;padding:12px 0 5px}
+}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div><h1>Segundo questionário do agente de WhatsApp</h1>
+  <p>HS Despachante – Jura. Suas respostas do primeiro já estão na <a href="https://gabryelfreitasdev.github.io/hs-despachante-prototipo/demo/" target="_blank" rel="noopener">demonstração</a>. Juntei aqui tudo o que ainda falta, para não ficar mandando pergunta aos poucos.</p>
+  <p>É igual ao outro: marque as opções ou escreva em "Outro". No final, copie as respostas e mande por mensagem. Se o tempo for curto, comece pelas prioritárias.</p></div>
+  <div class="placa" aria-hidden="true"><span>RESPONDIDAS</span><strong id="placar">0/0</strong></div>
+</div></header>
+<nav aria-label="Partes do questionário"><div class="w"><a href="#rotina">Rotina</a><a href="#regras">Regras</a><a href="#valores">Valores</a><a href="#enviar">Enviar</a><output id="conta"></output></div><div id="barra"></div></nav>
+<main id="grupos"></main>
+<section id="enviar">
+  <div class="faixa"><div class="w"><h2>Enviar as respostas</h2><p>Nada é enviado sozinho. Suas marcações ficam guardadas só neste aparelho até você copiar e mandar.</p></div></div>
+  <div class="w" id="fim">
+    <label class="solto" for="obs">Algo importante que eu não perguntei?<textarea class="campo" id="obs" rows="2"></textarea></label>
+    <label class="solto" for="nome">Quem respondeu?<input class="campo" id="nome" autocomplete="name"></label>
+    <div id="faltam" hidden><b>Perguntas sem resposta.</b> Pode enviar assim mesmo.<div></div></div>
+    <div class="botoes"><button class="b p" id="copiar" type="button">Copiar respostas</button><a class="b" id="zap" target="_blank" rel="noopener" href="https://wa.me/">Abrir no WhatsApp</a><button class="b" id="apagar" type="button">Apagar tudo</button></div>
+    <p id="aviso" role="status"></p>
+    <pre id="previa"></pre>
+  </div>
+</section>
+
+<script>
+{
+// Opção: [código, texto, detalhe]. O código identifica a resposta salva, então não mude depois de enviar o link.
+const GRUPOS = [
+  { id: "rotina", titulo: "Rotina e equipe", texto: "Estas respostas definem o tamanho do sistema. Preciso delas para fechar a proposta.", perguntas: [
+    { id: "app", tema: "Aplicativo do celular", prio: 1, p: "A equipe pode responder os clientes só pelo painel no computador?",
+      c: ["Com o agente no número atual, as conversas passam para o painel, e o histórico que está no aplicativo não vai junto. Dá para manter os dois e o histórico, mas é preciso ter o WhatsApp Business e uma empresa parceira da Meta, dona do WhatsApp."],
+      ops: [["painel", "Sim, só pelo painel"], ["ambos", "Precisamos do aplicativo também"], ["conversar", "Quero entender melhor antes"]] },
+    { id: "tipo", tema: "Tipo de WhatsApp", prio: 1, p: "Qual aplicativo vocês usam no número atual?", c: ["Isso muda o jeito de ligar o agente ao número."],
+      ops: [["business", "WhatsApp Business"], ["comum", "WhatsApp comum"], ["naosei", "Não sei"]] },
+    { id: "meta", tema: "Conta comercial na Meta", prio: 1, p: "A empresa já tem uma conta comercial na Meta?",
+      c: ["É gratuita e é o jeito oficial de ligar o agente ao número. Se não tiver, eu ajudo a criar."],
+      ops: [["sim", "Sim"], ["pagina", "Só uma página no Facebook ou no Instagram"], ["nao", "Não"], ["naosei", "Não sei"]] },
+    { id: "recebe", tema: "Quem recebe o atendimento", prio: 1, p: "Quando o agente termina, quem da equipe continua a conversa?",
+      ops: [["livre", "Quem estiver livre"], ["servico", "Cada serviço tem uma pessoa", "Escreva abaixo"], ["distribui", "Uma pessoa distribui"]],
+      extras: [["quem", "Quem cuida de quê"]] },
+    { id: "aviso", tema: "Aviso de atendimento pronto", multi: 1, p: "Como a equipe quer ser avisada quando um atendimento fica pronto?",
+      ops: [["som", "Som e aviso no painel"], ["whatsapp", "Mensagem no WhatsApp de alguém"], ["email", "E-mail"]] },
+    { id: "sumiu", tema: "Cliente que para de responder", prio: 1, p: "Se o cliente parar de responder no meio, o que o agente faz?",
+      c: ["Depois de 24 horas sem mensagem do cliente, só dá para mandar um texto aprovado antes pela Meta, e esse envio é pago."],
+      ops: [["mesmo", "Lembra uma vez, no mesmo dia"], ["depois", "Lembra também nos dias seguintes", "Envio pago"], ["nao", "Não lembra, só marca no painel"]] },
+    { id: "outros", tema: "Outros serviços por completo", prio: 1, multi: 1, p: "Algum destes serviços o agente deve atender por completo?",
+      c: ["Hoje ele anota o pedido, pega nome e placa e passa para a equipe. Atender por completo pede documentos, regras e preços de cada um, e aumenta o projeto."],
+      ops: [["licenciamento", "Licenciamento"], ["multas", "Multas e recursos"], ["cnh", "CNH"], ["comunicado", "Comunicado de venda"], ["cancelamento", "Cancelamento de comunicado de venda"], ["baixa", "Baixa definitiva"], ["sinistro", "Liberação de sinistro"], ["colecao", "Placa preta"], ["gravame", "Inclusão ou baixa de gravame"], ["assinatura", "Assinatura digital"], ["nenhum", "Nenhum por enquanto", "A equipe continua cuidando"]] },
+    { id: "endereco", tema: "Endereço", p: "Que endereço o agente informa quando o cliente pergunta?",
+      ops: [["informa", "O do escritório", "Escreva abaixo"], ["nao", "Nenhum, o atendimento é pelo WhatsApp"]],
+      extras: [["qual", "Endereço"]] },
+    { id: "feriados", tema: "Feriados", multi: 1, p: "Em quais feriados a equipe não atende?", c: ["Assim o agente avisa o dia certo em que vocês voltam."],
+      ops: [["nacionais", "Nacionais"], ["locais", "Do Paraná e de Maringá"], ["pontes", "Carnaval e Corpus Christi"], ["fimdeano", "Entre o Natal e o Ano-Novo"]] },
+    { id: "guarda", tema: "Tempo de guarda", p: "Por quanto tempo guardar documentos e conversas dos clientes?", c: ["São dados pessoais, então é bom ter um prazo para apagar. Ele conta a partir do fim do serviço."],
+      ops: [["6m", "6 meses"], ["1a", "1 ano"], ["5a", "5 anos"], ["conversar", "Não sei, quero uma sugestão"]] },
+  ] },
+  { id: "regras", titulo: "Regras dos serviços", texto: "Enquanto uma regra não é confirmada, o agente diz que a equipe confirma.", perguntas: [
+    { id: "caminhao", tema: "Vistoria de caminhão zero km", p: "Caminhão zero km passa por vistoria?",
+      c: ["No primeiro questionário vieram marcados só reboque e carreta, mas caminhão não aparece na lista de zero km sem vistoria", "Detran-PR", "https://www.parana.pr.gov.br/servicos/Transporte-e-Transito/Multas/Solicitar-primeiro-emplacamento-GPoyJNQl"],
+      ops: [["nao", "Não passa"], ["sim", "Passa, com ou sem implemento"], ["sem", "Passa só o caminhão sem implemento"], ["equipe", "A equipe confirma caso a caso"]] },
+    { id: "local", tema: "Local da vistoria", p: "Onde o cliente leva o veículo para a vistoria?",
+      ops: [["fixo", "Sempre no mesmo lugar", "Escreva abaixo"], ["varia", "Depende do veículo ou da cidade"], ["equipe", "A equipe combina com cada cliente"]],
+      extras: [["qual", "Nome ou endereço do lugar"]] },
+    { id: "prazo60", tema: "Prazo de 60 dias da transferência", p: "Os 60 dias para transferir contam a partir de quando?", c: ["O escopo diz que é a partir do preenchimento do recibo."],
+      ops: [["venda", "Da data da venda no documento"], ["assinatura", "Da data da assinatura"], ["emissao", "Da data em que a ATPV-e foi emitida"], ["equipe", "A equipe confirma caso a caso"]] },
+    { id: "prazo15", tema: "Prazo de 15 dias do zero km", p: "O agente deve avisar do prazo de 15 dias para emplacar o zero km?",
+      c: ["Esse prazo está na página do serviço", "Detran-PR", "https://www.parana.pr.gov.br/servicos/Transporte-e-Transito/Multas/Solicitar-primeiro-emplacamento-GPoyJNQl"],
+      ops: [["sempre", "Sim, sempre"], ["pergunta", "Só se o cliente perguntar"], ["nao", "Não"]] },
+    { id: "divorcio", tema: "Mudança de nome por divórcio", multi: 1, p: "Se o nome mudou por divórcio, o que o agente pede?", c: ["O escopo cita só a certidão de casamento."],
+      ops: [["averbacao", "Certidão de casamento com o divórcio averbado"], ["documento", "Documento pessoal com o nome atual"], ["equipe", "Nada, a equipe orienta"]] },
+    { id: "parcelado", tema: "Débito parcelado", p: "Se o débito estiver parcelado, o que o agente responde?",
+      ops: [["quitar", "Que precisa quitar antes"], ["emdia", "Que pode seguir, com as parcelas em dia"], ["equipe", "Que a equipe confere caso a caso"]] },
+    { id: "recurso", tema: "Multa em recurso", p: "E se a multa estiver em recurso?",
+      ops: [["quitar", "Que precisa quitar antes"], ["segue", "Que pode seguir enquanto o recurso é analisado"], ["equipe", "Que a equipe confere caso a caso"]] },
+    { id: "letras", tema: "Letras da placa escolhida", p: "Vocês sabem quais letras estão liberadas hoje para escolher a placa?",
+      ops: [["sei", "Sim", "Escreva abaixo"], ["equipe", "Muda, a equipe confere cada pedido"]],
+      extras: [["faixa", "Faixa liberada", "Por exemplo, de TAI a TAZ"]] },
+  ] },
+  { id: "valores", titulo: "Valores e prazos", texto: "O agente só informa o que estiver na tabela de vocês. Sem valor cadastrado, ele encaminha para a equipe.", perguntas: [
+    { id: "guias", tema: "Guias por R$ 15,00", prio: 1, p: "Os R$ 15,00 das guias são no total ou por guia?",
+      ops: [["total", "No total", "Uma ou várias guias, R$ 15,00"], ["cada", "Por guia", "3 guias custam R$ 45,00"]] },
+    { id: "placas", tema: "Placas novas na transferência", p: "Quando a transferência precisa de placas novas, quanto custa?", c: ["Vocês marcaram que os R$ 550,00 incluem honorários, taxas do Detran e vistoria. As placas ficaram de fora."],
+      ops: [["fixo", "Temos valor fixo", "Preencha abaixo"], ["equipe", "Varia, a equipe informa"], ["inclui", "Já estão nos R$ 550,00"]],
+      extras: [["carro", "Par de placas de carro", "R$"], ["moto", "Placa de moto", "R$"]] },
+    { id: "digital", tema: "Assinatura digital", p: "Quanto custa a assinatura digital da ATPV-e feita com vocês?", c: ["Esse serviço apareceu entre os pedidos frequentes que vocês marcaram."],
+      ops: [["fixo", "Temos valor fixo", "Preencha abaixo"], ["equipe", "Varia, a equipe informa"], ["semcusto", "Não cobramos à parte"], ["nao", "Não fazemos, só orientamos"]],
+      extras: [["valor", "Valor", "R$"]] },
+    { id: "demora", tema: "Tempo de cada serviço", p: "Quanto tempo leva cada serviço, com tudo certo?",
+      ops: [["media", "Temos uma média", "Preencha abaixo"], ["equipe", "O agente não fala de prazo, só a equipe"]],
+      extras: [["transferencia", "Transferência", "Por exemplo, 5 dias"], ["emplacamento", "Primeiro emplacamento"], ["crv", "2ª via de CRV"]] },
+    { id: "pagamento", tema: "Formas de pagamento", multi: 1, p: "Quais formas de pagamento o agente pode informar?",
+      ops: [["pix", "Pix"], ["dinheiro", "Dinheiro"], ["debito", "Cartão de débito"], ["credito", "Cartão de crédito"], ["parcelado", "Cartão de crédito parcelado"], ["boleto", "Boleto"], ["nenhum", "Nenhuma, só a equipe fala disso"]] },
+  ] },
+];
+const $ = (id) => document.getElementById(id), CHAVE = "questionario-hs-2-v1";
+const TODAS = GRUPOS.flatMap((g) => g.perguntas);
+let dados = { r: {}, obs: "", nome: "" };
+
+$("grupos").innerHTML = GRUPOS.map((g) => `<section id="${g.id}"><div class="faixa"><div class="w"><h2>${g.titulo}</h2><p>${g.texto}</p></div></div><div class="w">${g.perguntas.map(pergunta).join("")}</div></section>`).join("");
+function pergunta(q) {
+  const tipo = q.multi ? "checkbox" : "radio", n = TODAS.indexOf(q) + 1;
+  const op = ([k, t, d]) => `<label class="op"><input type="${tipo}" name="${q.id}" value="${k}"><span>${t}${d ? `<small>${d}</small>` : ""}</span></label>`;
+  const ctx = q.c ? `<p class="ctx">${q.c[0]}${q.c[1] ? ` (<a href="${q.c[2]}" target="_blank" rel="noopener">${q.c[1]}</a>).` : ""}</p>` : "";
+  const dica = [q.prio && "<b>Prioritária</b>", q.multi && "<span>Pode marcar mais de uma</span>"].filter(Boolean).join("");
+  return `<div class="q" id="q-${q.id}" data-q="${q.id}"><div class="n">${n}</div><div role="${q.multi ? "group" : "radiogroup"}" aria-labelledby="t-${q.id}">
+    <h3 id="t-${q.id}">${q.p}</h3>${ctx}${dica ? `<div class="dica">${dica}</div>` : ""}
+    <div class="ops">${q.ops.map(op).join("")}${op(["outro", "Outro"])}<textarea class="campo" rows="1" id="o-${q.id}" data-outro aria-label="Outro: ${q.tema}" placeholder="Escreva sua resposta" hidden></textarea></div>
+    ${q.extras ? `<div class="extras">${q.extras.map(([k, l, ph = ""]) => `<label>${l}<input class="campo" id="x-${q.id}-${k}" data-extra="${k}" placeholder="${ph}"></label>`).join("")}</div>` : ""}
+    <button type="button" class="limpar" hidden>Limpar resposta</button></div></div>`;
+}
+
+const resp = (id) => (dados.r[id] ??= { m: [], o: "", x: {} });
+function linhas(q) {
+  const r = dados.r[q.id];
+  if (!r) return [];
+  const l = q.ops.filter(([k]) => r.m.includes(k)).map(([, t]) => t);
+  if (r.m.includes("outro") && r.o.trim()) l.push("Outro: " + r.o.trim());
+  for (const [k, rotulo] of q.extras || []) if (r.x[k]?.trim()) l.push(`${rotulo}: ${r.x[k].trim()}`);
+  return l;
+}
+function texto() {
+  const partes = ["*Segundo questionário do agente de WhatsApp*", "HS Despachante – Jura"];
+  if (dados.nome.trim()) partes.push("Respondido por: " + dados.nome.trim());
+  const vazias = [];
+  TODAS.forEach((q, i) => { const l = linhas(q); l.length ? partes.push(`\n*${i + 1}. ${q.tema}*\n${l.map((x) => "- " + x).join("\n")}`) : vazias.push(i + 1); });
+  if (dados.obs.trim()) partes.push("\n*Observações*\n" + dados.obs.trim());
+  if (vazias.length) partes.push("\nSem resposta: " + vazias.join(", "));
+  return partes.join("\n");
+}
+
+function atualizar(salvar = true) {
+  let feitas = 0; const faltam = [];
+  TODAS.forEach((q, i) => {
+    const r = dados.r[q.id], ok = linhas(q).length > 0, el = $("q-" + q.id);
+    ok ? feitas++ : faltam.push(`<a href="#q-${q.id}">${i + 1}</a>`);
+    $("o-" + q.id).hidden = !r?.m.includes("outro");
+    el.querySelector(".limpar").hidden = !ok && !r?.m.length;
+  });
+  $("placar").textContent = `${feitas}/${TODAS.length}`;
+  $("conta").textContent = `${feitas} de ${TODAS.length}`;
+  $("barra").style.width = (100 * feitas) / TODAS.length + "%";
+  $("faltam").hidden = !faltam.length || !feitas;
+  $("faltam").lastElementChild.innerHTML = faltam.join("");
+  const t = texto(), algo = feitas > 0 || dados.obs.trim();
+  $("previa").textContent = algo ? t : "Suas respostas aparecem aqui conforme você marca.";
+  $("zap").href = "https://wa.me/?text=" + encodeURIComponent(t);
+  $("zap").hidden = !algo; $("copiar").disabled = !algo; $("apagar").hidden = !algo;
+  if (salvar) { $("aviso").textContent = ""; try { localStorage.setItem(CHAVE, JSON.stringify(dados)); } catch {} }
+}
+function preencher() {
+  for (const q of TODAS) {
+    const r = resp(q.id), el = $("q-" + q.id);
+    el.querySelectorAll(".op input").forEach((i) => (i.checked = r.m.includes(i.value)));
+    $("o-" + q.id).value = r.o;
+    el.querySelectorAll("[data-extra]").forEach((i) => (i.value = r.x[i.dataset.extra] || ""));
+  }
+  $("obs").value = dados.obs; $("nome").value = dados.nome;
+}
+
+$("grupos").addEventListener("change", (e) => {
+  if (!e.target.matches(".op input")) return;
+  const el = e.target.closest(".q"), r = resp(el.dataset.q), v = e.target.value;
+  if (e.target.type === "checkbox" && e.target.checked)
+    el.querySelectorAll(".op input").forEach((i) => { if (i !== e.target && (v === "nenhum" || i.value === "nenhum")) i.checked = false; });
+  r.m = [...el.querySelectorAll(".op input:checked")].map((i) => i.value);
+  atualizar();
+  if (v === "outro" && e.target.checked) $("o-" + el.dataset.q).focus();
+});
+$("grupos").addEventListener("input", (e) => {
+  const id = e.target.closest(".q")?.dataset.q;
+  if (e.target.matches("[data-outro]")) resp(id).o = e.target.value;
+  else if (e.target.matches("[data-extra]")) resp(id).x[e.target.dataset.extra] = e.target.value;
+  else return;
+  atualizar();
+});
+$("grupos").addEventListener("click", (e) => { if (e.target.matches(".limpar")) { const id = e.target.closest(".q").dataset.q; delete dados.r[id]; preencher(); atualizar(); $("q-" + id).querySelector(".op input").focus(); } });
+for (const k of ["obs", "nome"]) $(k).oninput = (e) => { dados[k] = e.target.value; atualizar(); };
+$("copiar").onclick = async () => {
+  try { await navigator.clipboard.writeText(texto()); $("aviso").textContent = "Respostas copiadas. Agora cole na conversa e envie."; }
+  catch { getSelection().selectAllChildren($("previa")); $("aviso").textContent = "Não deu para copiar sozinho. O texto abaixo está selecionado, copie por ele."; }
+};
+let certeza = false;
+$("apagar").onclick = (e) => {
+  if (!certeza) { certeza = true; e.target.textContent = "Apagar mesmo?"; setTimeout(() => { certeza = false; $("apagar").textContent = "Apagar tudo"; }, 4000); return; }
+  certeza = false; e.target.textContent = "Apagar tudo"; dados = { r: {}, obs: "", nome: "" }; preencher(); atualizar();
+};
+
+function carregar(d) {
+  if (!d || typeof d !== "object") return false;
+  const s = (v) => (typeof v === "string" ? v : "");
+  dados = { r: {}, obs: s(d.obs), nome: s(d.nome) };
+  for (const q of TODAS) { const r = d.r?.[q.id]; if (r) dados.r[q.id] = { m: Array.isArray(r.m) ? r.m.map(String) : [], o: s(r.o), x: Object.fromEntries(Object.entries(r.x || {}).map(([k, v]) => [k, s(v)])) }; }
+  return true;
+}
+const hot = self.claude?.hot;
+hot?.snapshot?.(() => ({ dados }));
+const iniciar = (d) => {
+  if (!carregar(d?.dados)) try { carregar(JSON.parse(localStorage.getItem(CHAVE))); } catch {}
+  preencher(); atualizar(false);
+};
+hot?.ready ? hot.ready(iniciar) : iniciar(hot?.data);
+}
+</script>
+</body>
+</html>
