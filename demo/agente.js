@@ -9,44 +9,70 @@
   const MENSAGEM_SEGURA =
     "Essa parte eu preciso confirmar com a nossa equipe antes de te passar, para não te informar nada errado. Já deixei anotado aqui.";
 
-  // situacao: "fonte" = conferido em fonte oficial; "escopo" = veio do escopo do cliente; "confirmar" = depende da resposta dele
+  // situacao: "cliente" = respondido no questionário em 26/12/2026; "fonte" = conferido em fonte oficial;
+  // "escopo" = veio do escopo do cliente; "confirmar" = ainda falta resposta
   const REGRAS_INICIAIS = [
-    { id: "valor_transferencia", tipo: "valor", valor: 550, situacao: "confirmar",
-      rotulo: "Transferência de veículo do Paraná sem financiamento",
-      nota: "Falta saber se inclui taxas do Detran e vistoria." },
+    { id: "valor_transferencia", tipo: "valor", valor: 550, situacao: "cliente",
+      rotulo: "Transferência de veículo do Paraná sem financiamento, a partir de",
+      nota: "Nos outros casos, a equipe faz o orçamento." },
+    { id: "inclui_transferencia", tipo: "texto", valor: "Honorários, taxas do Detran e vistoria. Se precisar trocar as placas, elas são à parte", situacao: "cliente",
+      rotulo: "O que o valor da transferência inclui", nota: "" },
+    { id: "valor_final", tipo: "texto", valor: "O atendente sempre confirma o valor final do serviço", situacao: "cliente",
+      rotulo: "Valor final", nota: "O assistente avisa isso quando fala de preço." },
     { id: "prazo", tipo: "texto", valor: "60 dias a partir do preenchimento do recibo, para veículo do Paraná", situacao: "confirmar",
       rotulo: "Prazo para transferir",
       nota: "Os 60 dias conferem com o site do Detran-PR. Falta saber quando a contagem começa." },
-    { id: "assinatura", tipo: "texto", situacao: "fonte",
-      valor: "A ATPV-e precisa de assinatura eletrônica desde 26/11/2026. Firma em cartório vale para o recibo antigo de papel e para ATPV-e com firma reconhecida até 25/11/2026",
-      rotulo: "Assinatura da ATPV-e", nota: "Portaria 1913/2026 do Detran-PR." },
-    { id: "cnd_limite", tipo: "valor", valor: 87493.73, situacao: "fonte",
-      rotulo: "CND quando a vendedora é empresa e a venda passa de",
-      nota: "Portaria MPS/MF 13/2026. O escopo citava R$ 85 mil." },
+    { id: "assinatura", tipo: "texto", situacao: "cliente",
+      valor: "Desde 26/11/2026 a ATPV-e precisa de assinatura eletrônica: aplicativo CNH do Brasil, certificado digital e-CPF, cartório ou e-Notariado, ou plataforma credenciada. Firma reconhecida em assinatura à mão só vale para o recibo antigo de papel e para ATPV-e com firma reconhecida até 25/11/2026",
+      rotulo: "Assinatura da ATPV-e", nota: "Confere com a Portaria 1913/2026 do Detran-PR." },
+    { id: "cnd_limite", tipo: "valor", valor: 87493.73, situacao: "cliente",
+      rotulo: "CND só quando a empresa é quem vende e a venda passa de",
+      nota: "Limite de 2026, Portaria MPS/MF 13/2026. Conferir o novo valor em janeiro." },
     { id: "docs_pf", tipo: "texto", valor: "Documento pessoal com foto e comprovante de endereço", situacao: "fonte",
       rotulo: "Documentos do comprador pessoa física", nota: "Site do Detran-PR." },
-    { id: "docs_pj", tipo: "texto", valor: "Contrato social", situacao: "confirmar",
-      rotulo: "Documentos quando há empresa",
-      nota: "O Detran-PR pede também CNPJ, documento do representante e comprovante de poderes." },
+    { id: "docs_pj", tipo: "texto", valor: "Contrato social, documento do representante e comprovante de poderes, que pode ser procuração ou cláusula do contrato", situacao: "cliente",
+      rotulo: "Documentos quando há empresa", nota: "" },
     { id: "debitos", tipo: "texto", valor: "Débitos impeditivos precisam estar quitados para transferir", situacao: "fonte",
       rotulo: "Débitos", nota: "Site do Detran-PR." },
-    { id: "docs_0km", tipo: "texto", valor: "Nota fiscal, documento pessoal e comprovante de endereço. Para empresa, nota fiscal e contrato social", situacao: "escopo",
-      rotulo: "Documentos do primeiro emplacamento", nota: "Do seu escopo." },
-    { id: "vistoria_0km", tipo: "texto", valor: "Carros e motos não precisam. Caminhões, reboques e carretas: a equipe confirma", situacao: "confirmar",
-      rotulo: "Vistoria no primeiro emplacamento", nota: "Carro e moto conferem com o Detran-PR. Falta confirmar os demais." },
-    { id: "valor_0km", tipo: "texto", valor: "Sem valor cadastrado. A equipe faz o orçamento", situacao: "confirmar",
-      rotulo: "Preço do primeiro emplacamento", nota: "Depende de placas, instalação e escolha da combinação." },
-    { id: "escolha_placa", tipo: "valor", valor: 150, situacao: "confirmar",
-      rotulo: "Escolha da combinação da placa", nota: "Falta saber se é taxa, honorário ou a soma." },
-    { id: "consulta_debitos", tipo: "texto", valor: "Sem custo para veículo do Paraná. Outros estados vão direto para a equipe", situacao: "escopo",
-      rotulo: "Consulta de débitos", nota: "Do seu escopo." },
-    { id: "guia", tipo: "valor", valor: 10, situacao: "confirmar",
-      rotulo: "Emissão de guias, a partir de", nota: "Falta saber como o preço muda com a quantidade." },
-    { id: "docs_crv", tipo: "texto", valor: "Placa, documento pessoal do proprietário, declaração assinada e vistoria. Terceiro apresenta procuração", situacao: "confirmar",
-      rotulo: "Documentos da 2ª via de CRV", nota: "O Detran-PR lista também endereço e débitos quitados." },
+    { id: "docs_0km", tipo: "texto", valor: "Nota fiscal, documento pessoal e comprovante de endereço. Para empresa, nota fiscal e os documentos de empresa", situacao: "cliente",
+      rotulo: "Documentos do primeiro emplacamento", nota: "" },
+    { id: "vistoria_0km", tipo: "texto", valor: "Carros e motos não precisam. Reboques e carretas precisam. Caminhões: a equipe confirma", situacao: "confirmar",
+      rotulo: "Vistoria no primeiro emplacamento", nota: "Só falta confirmar caminhão, que não está na lista de dispensa do Detran-PR." },
+    { id: "valor_0km", tipo: "texto", valor: "Sempre orçamento da equipe", situacao: "cliente",
+      rotulo: "Preço do primeiro emplacamento", nota: "" },
+    { id: "escolha_placa", tipo: "valor", valor: 150, situacao: "cliente",
+      rotulo: "Escolha da combinação da placa, só a taxa do Detran", nota: "O orçamento do emplacamento é à parte." },
+    { id: "formato_placa", tipo: "texto", valor: "Padrão Mercosul, como ABC1D23. A equipe confirma se a combinação está disponível", situacao: "cliente",
+      rotulo: "Formato da placa escolhida", nota: "" },
+    { id: "consulta_debitos", tipo: "texto", valor: "Sem custo para veículo do Paraná, com a placa ou o Renavam. Outros estados vão direto para a equipe", situacao: "cliente",
+      rotulo: "Consulta de débitos", nota: "" },
+    { id: "guia", tipo: "valor", valor: 15, situacao: "cliente",
+      rotulo: "Emissão de guias, valor fixo para uma ou mais", nota: "É o total, não por guia." },
+    { id: "docs_crv", tipo: "texto", valor: "Placa, documento pessoal e comprovante de endereço do proprietário, declaração assinada (sempre) e vistoria. Os débitos precisam estar quitados, e não pode haver comunicado de venda ativo. Terceiro apresenta procuração", situacao: "cliente",
+      rotulo: "Documentos e condições da 2ª via de CRV", nota: "" },
     { id: "valor_crv", tipo: "texto", valor: "Sem preço fechado. Depende de financiamento, município de registro e onde o proprietário mora", situacao: "escopo",
       rotulo: "Preço da 2ª via de CRV", nota: "Do seu escopo." },
+    { id: "horario", tipo: "texto", valor: "Segunda a sexta, das 8h às 11h30 e das 13h às 17h. Fora disso, o assistente atende e avisa quando a equipe volta", situacao: "cliente",
+      rotulo: "Horário da equipe", nota: "" },
+    { id: "outros_servicos", tipo: "texto", valor: "Licenciamento, multas e recursos, CNH, comunicado de venda e o cancelamento dele, baixa definitiva de veículo, liberação de sinistro, placa preta para veículo de coleção, inclusão ou baixa de gravame financeiro e assinatura digital por plataforma credenciada", situacao: "cliente",
+      rotulo: "Outros serviços, que vão direto para a equipe", nota: "" },
   ];
+
+  // Horário da equipe, em minutos do dia. Feriados ainda não entram.
+  const EXPEDIENTE = { dias: [1, 2, 3, 4, 5], faixas: [[8 * 60, 11 * 60 + 30], [13 * 60, 17 * 60]] };
+  const DIAS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+
+  // Diz se a equipe está atendendo e, se não estiver, quando volta
+  function situacaoDaEquipe(agora = new Date()) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(agora).map((x) => [x.type, x.value]));
+    const dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), minuto = +p.hour * 60 + +p.minute, hora = `${p.hour}:${p.minute}`;
+    const { dias, faixas } = EXPEDIENTE, util = dias.includes(dia);
+    if (util && faixas.some(([a, b]) => minuto >= a && minuto < b)) return { aberta: true, hora };
+    const as = (m) => `às ${Math.floor(m / 60)}h${m % 60 || ""}`, hoje = util && faixas.find(([a]) => a > minuto);
+    if (hoje) return { aberta: false, hora, volta: `hoje ${as(hoje[0])}` };
+    let d = 1; while (!dias.includes((dia + d) % 7)) d++;
+    return { aberta: false, hora, volta: `${d === 1 ? "amanhã" : DIAS[(dia + d) % 7]} ${as(faixas[0][0])}` };
+  }
 
   const CAMPOS = [
     ["nome_cliente", "Cliente"],
@@ -68,6 +94,8 @@
     ["placas", "Placas e instalação"],
     ["guias", "Guias"],
     ["financiamento", "Financiamento"],
+    ["debitos", "Débitos"],
+    ["comunicado_venda", "Comunicado de venda"],
     ["vistoria", "Vistoria"],
   ];
 
@@ -204,7 +232,7 @@
   }
 
   g.Agente = {
-    MENSAGEM_ENCAMINHAMENTO, MENSAGEM_SEGURA, REGRAS_INICIAIS, CAMPOS, estadoInicial, moeda,
+    MENSAGEM_ENCAMINHAMENTO, MENSAGEM_SEGURA, REGRAS_INICIAIS, CAMPOS, estadoInicial, moeda, situacaoDaEquipe,
     conferirPlaca, conferirRenavam, valoresEmReais, motivoDeBloqueio, aplicarResposta, resumoParaEquipe,
   };
 })(globalThis);

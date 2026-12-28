@@ -105,7 +105,7 @@
     vistos = agora;
   }
   function desenharRegras() {
-    const etiqueta = { confirmar: '<em class="c">A confirmar.</em>', fonte: "<em>Fonte oficial.</em>", escopo: "" }, valor = (r) => r.tipo === "valor";
+    const etiqueta = { confirmar: '<em class="c">A confirmar.</em>', cliente: "<em>Confirmado por vocês.</em>", fonte: "<em>Fonte oficial.</em>", escopo: "" }, valor = (r) => r.tipo === "valor";
     const item = (r) => `<div class="regra">${valor(r) ? `<label for="r-${r.id}">${esc(r.rotulo)}</label><input id="r-${r.id}" data-id="${r.id}" inputmode="decimal" value="${esc(A.moeda(r.valor))}">`
       : livre?.editaTexto ? `<label for="r-${r.id}">${esc(r.rotulo)}</label><textarea id="r-${r.id}" data-id="${r.id}" rows="2">${esc(r.valor)}</textarea>` : `<h3>${esc(r.rotulo)}</h3><p>${esc(r.valor)}.</p>`}<small>${etiqueta[r.situacao]} ${esc(r.nota)}</small></div>`;
     $("regras").innerHTML = `<p class="vazio">Mude um valor e comece uma conversa: o assistente passa a usar o novo.</p>${regras.filter(valor).map(item).join("")}${regras.filter((r) => !valor(r)).map(item).join("")}`;
