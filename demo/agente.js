@@ -9,7 +9,7 @@
   const MENSAGEM_SEGURA =
     "Essa parte eu preciso confirmar com a nossa equipe antes de te passar, para não te informar nada errado. Já deixei anotado aqui.";
 
-  // situacao: "cliente" = respondido no questionário em 26/12/2026; "fonte" = conferido em fonte oficial;
+  // situacao: "cliente" = respondido nos questionários de 26 e 30/12/2026; "fonte" = conferido em fonte oficial;
   // "escopo" = veio do escopo do cliente; "confirmar" = ainda falta resposta
   const REGRAS_INICIAIS = [
     { id: "valor_transferencia", tipo: "valor", valor: 550, situacao: "cliente",
@@ -19,12 +19,19 @@
       rotulo: "O que o valor da transferência inclui", nota: "" },
     { id: "valor_final", tipo: "texto", valor: "O atendente sempre confirma o valor final do serviço", situacao: "cliente",
       rotulo: "Valor final", nota: "O assistente avisa isso quando fala de preço." },
-    { id: "prazo", tipo: "texto", valor: "60 dias a partir do preenchimento do recibo, para veículo do Paraná", situacao: "confirmar",
-      rotulo: "Prazo para transferir",
-      nota: "Os 60 dias conferem com o site do Detran-PR. Falta saber quando a contagem começa." },
+    { id: "prazo", tipo: "texto", valor: "60 dias a partir da data da venda que está no documento, para veículo do Paraná", situacao: "cliente",
+      rotulo: "Prazo para transferir", nota: "Os 60 dias conferem com o site do Detran-PR." },
+    { id: "placas_carro", tipo: "valor", valor: 200, situacao: "cliente",
+      rotulo: "Placas novas na transferência, par para carro", nota: "Só quando precisa trocar. Quem confirma é a equipe." },
+    { id: "placa_moto", tipo: "valor", valor: 100, situacao: "cliente",
+      rotulo: "Placa nova na transferência, moto", nota: "Só quando precisa trocar. Quem confirma é a equipe." },
+    { id: "nome_divorcio", tipo: "texto", valor: "Casamento: certidão de casamento. Divórcio: certidão de casamento com o divórcio averbado", situacao: "cliente",
+      rotulo: "Documento quando o nome mudou", nota: "" },
     { id: "assinatura", tipo: "texto", situacao: "cliente",
       valor: "Desde 26/11/2026 a ATPV-e precisa de assinatura eletrônica: aplicativo CNH do Brasil, certificado digital e-CPF, cartório ou e-Notariado, ou plataforma credenciada. Firma reconhecida em assinatura à mão só vale para o recibo antigo de papel e para ATPV-e com firma reconhecida até 25/11/2026",
       rotulo: "Assinatura da ATPV-e", nota: "Confere com a Portaria 1913/2026 do Detran-PR." },
+    { id: "assinatura_digital", tipo: "valor", valor: 40, situacao: "cliente",
+      rotulo: "Assinatura digital da ATPV-e feita com a equipe", nota: "" },
     { id: "cnd_limite", tipo: "valor", valor: 87493.73, situacao: "cliente",
       rotulo: "CND só quando a empresa é quem vende e a venda passa de",
       nota: "Limite de 2026, Portaria MPS/MF 13/2026. Conferir o novo valor em janeiro." },
@@ -32,46 +39,75 @@
       rotulo: "Documentos do comprador pessoa física", nota: "Site do Detran-PR." },
     { id: "docs_pj", tipo: "texto", valor: "Contrato social, documento do representante e comprovante de poderes, que pode ser procuração ou cláusula do contrato", situacao: "cliente",
       rotulo: "Documentos quando há empresa", nota: "" },
-    { id: "debitos", tipo: "texto", valor: "Débitos impeditivos precisam estar quitados para transferir", situacao: "fonte",
-      rotulo: "Débitos", nota: "Site do Detran-PR." },
+    { id: "debitos", tipo: "texto", valor: "Débitos impeditivos precisam estar quitados. Débito parcelado precisa ser quitado antes. Com multa em recurso, dá para seguir enquanto o recurso é analisado", situacao: "cliente",
+      rotulo: "Débitos na transferência", nota: "" },
     { id: "docs_0km", tipo: "texto", valor: "Nota fiscal, documento pessoal e comprovante de endereço. Para empresa, nota fiscal e os documentos de empresa", situacao: "cliente",
       rotulo: "Documentos do primeiro emplacamento", nota: "" },
-    { id: "vistoria_0km", tipo: "texto", valor: "Carros e motos não precisam. Reboques e carretas precisam. Caminhões: a equipe confirma", situacao: "confirmar",
-      rotulo: "Vistoria no primeiro emplacamento", nota: "Só falta confirmar caminhão, que não está na lista de dispensa do Detran-PR." },
+    { id: "vistoria_0km", tipo: "texto", valor: "Carros e motos não precisam. Reboques e carretas precisam. Caminhões: a equipe confirma caso a caso", situacao: "cliente",
+      rotulo: "Vistoria no primeiro emplacamento", nota: "" },
+    { id: "local_vistoria", tipo: "texto", valor: "A equipe combina com cada cliente", situacao: "cliente",
+      rotulo: "Local da vistoria", nota: "" },
+    { id: "prazo_0km", tipo: "texto", valor: "15 dias. O assistente só informa se o cliente perguntar", situacao: "cliente",
+      rotulo: "Prazo para emplacar o zero km", nota: "Prazo do site do Detran-PR." },
     { id: "valor_0km", tipo: "texto", valor: "Sempre orçamento da equipe", situacao: "cliente",
       rotulo: "Preço do primeiro emplacamento", nota: "" },
     { id: "escolha_placa", tipo: "valor", valor: 150, situacao: "cliente",
       rotulo: "Escolha da combinação da placa, só a taxa do Detran", nota: "O orçamento do emplacamento é à parte." },
-    { id: "formato_placa", tipo: "texto", valor: "Padrão Mercosul, como ABC1D23. A equipe confirma se a combinação está disponível", situacao: "cliente",
+    { id: "formato_placa", tipo: "texto", valor: "Padrão Mercosul, como ABC1D23. As letras liberadas mudam, e a equipe confere cada pedido", situacao: "cliente",
       rotulo: "Formato da placa escolhida", nota: "" },
     { id: "consulta_debitos", tipo: "texto", valor: "Sem custo para veículo do Paraná, com a placa ou o Renavam. Outros estados vão direto para a equipe", situacao: "cliente",
       rotulo: "Consulta de débitos", nota: "" },
     { id: "guia", tipo: "valor", valor: 15, situacao: "cliente",
       rotulo: "Emissão de guias, valor fixo para uma ou mais", nota: "É o total, não por guia." },
+    { id: "tempo_servicos", tipo: "texto", valor: "Em média, transferência de 2 a 3 dias úteis. Primeiro emplacamento e 2ª via de CRV, de 1 a 3 dias úteis", situacao: "cliente",
+      rotulo: "Tempo de cada serviço", nota: "" },
+    { id: "pagamento", tipo: "texto", valor: "Pix, dinheiro, boleto, cartão de débito e cartão de crédito, também parcelado. A equipe confirma o número de parcelas", situacao: "cliente",
+      rotulo: "Formas de pagamento", nota: "" },
     { id: "docs_crv", tipo: "texto", valor: "Placa, documento pessoal e comprovante de endereço do proprietário, declaração assinada (sempre) e vistoria. Os débitos precisam estar quitados, e não pode haver comunicado de venda ativo. Terceiro apresenta procuração", situacao: "cliente",
       rotulo: "Documentos e condições da 2ª via de CRV", nota: "" },
     { id: "valor_crv", tipo: "texto", valor: "Sem preço fechado. Depende de financiamento, município de registro e onde o proprietário mora", situacao: "escopo",
       rotulo: "Preço da 2ª via de CRV", nota: "Do seu escopo." },
-    { id: "horario", tipo: "texto", valor: "Segunda a sexta, das 8h às 11h30 e das 13h às 17h. Fora disso, o assistente atende e avisa quando a equipe volta", situacao: "cliente",
+    { id: "horario", tipo: "texto", valor: "Segunda a sexta, das 8h às 11h30 e das 13h às 17h. Não atende em feriados nacionais, do Paraná e de Maringá, no Carnaval, em Corpus Christi e entre o Natal e o Ano-Novo. Fora disso, o assistente atende e avisa quando a equipe volta", situacao: "cliente",
       rotulo: "Horário da equipe", nota: "" },
+    { id: "endereco", tipo: "texto", valor: "Rua Neo Alves Martins, 2734, em Maringá, quase esquina com a Avenida Duque de Caxias, no estacionamento ao lado do Bar do Zé", situacao: "cliente",
+      rotulo: "Endereço do escritório", nota: "" },
     { id: "outros_servicos", tipo: "texto", valor: "Licenciamento, multas e recursos, CNH, comunicado de venda e o cancelamento dele, baixa definitiva de veículo, liberação de sinistro, placa preta para veículo de coleção, inclusão ou baixa de gravame financeiro e assinatura digital por plataforma credenciada", situacao: "cliente",
       rotulo: "Outros serviços, que vão direto para a equipe", nota: "" },
   ];
 
-  // Horário da equipe, em minutos do dia. Feriados ainda não entram.
+  // Dias em que a equipe não atende: feriados nacionais, 10/05 (Maringá), 19/12 (Paraná) e os que dependem da Páscoa.
+  // Novo feriado municipal entra em FERIADOS, no formato mês-dia.
+  const FERIADOS = ["01-01", "04-21", "05-01", "05-10", "09-07", "10-12", "11-02", "11-15", "11-20", "12-19", "12-25"];
+  const doisDigitos = (n) => String(n).padStart(2, "0"), DIA = 864e5;
+  function pascoa(ano) {
+    const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), h = (19 * a + b - d - Math.floor((b - f + 1) / 3) + 15) % 30;
+    const l = (32 + 2 * e + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+    return Date.UTC(ano, Math.floor(n / 31) - 1, (n % 31) + 1);
+  }
+  // Recebe o dia em UTC e devolve por que está fechado, ou ""
+  function motivoFechado(t) {
+    const d = new Date(t), md = `${doisDigitos(d.getUTCMonth() + 1)}-${doisDigitos(d.getUTCDate())}`;
+    if (md > "12-25") return "recesso de fim de ano";
+    const p = Math.round((t - pascoa(d.getUTCFullYear())) / DIA);
+    if (p === -48 || p === -47) return "Carnaval";
+    return FERIADOS.includes(md) || p === -2 || p === 60 ? "feriado" : "";
+  }
+
+  // Horário da equipe, em minutos do dia
   const EXPEDIENTE = { dias: [1, 2, 3, 4, 5], faixas: [[8 * 60, 11 * 60 + 30], [13 * 60, 17 * 60]] };
   const DIAS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
 
-  // Diz se a equipe está atendendo e, se não estiver, quando volta
+  // Diz se a equipe está atendendo e, se não estiver, por que e quando volta
   function situacaoDaEquipe(agora = new Date()) {
-    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(agora).map((x) => [x.type, x.value]));
-    const dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), minuto = +p.hour * 60 + +p.minute, hora = `${p.hour}:${p.minute}`;
-    const { dias, faixas } = EXPEDIENTE, util = dias.includes(dia);
-    if (util && faixas.some(([a, b]) => minuto >= a && minuto < b)) return { aberta: true, hora };
-    const as = (m) => `às ${Math.floor(m / 60)}h${m % 60 || ""}`, hoje = util && faixas.find(([a]) => a > minuto);
-    if (hoje) return { aberta: false, hora, volta: `hoje ${as(hoje[0])}` };
-    let d = 1; while (!dias.includes((dia + d) % 7)) d++;
-    return { aberta: false, hora, volta: `${d === 1 ? "amanhã" : DIAS[(dia + d) % 7]} ${as(faixas[0][0])}` };
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(agora).map((x) => [x.type, x.value]));
+    const hoje = Date.UTC(+p.year, p.month - 1, +p.day), minuto = +p.hour * 60 + +p.minute, hora = `${p.hour}:${p.minute}`, { dias, faixas } = EXPEDIENTE;
+    const util = (t) => dias.includes(new Date(t).getUTCDay()) && !motivoFechado(t), as = (m) => `às ${Math.floor(m / 60)}h${m % 60 || ""}`;
+    if (util(hoje) && faixas.some(([a, b]) => minuto >= a && minuto < b)) return { aberta: true, hora };
+    const motivo = motivoFechado(hoje), faixa = util(hoje) && faixas.find(([a]) => a > minuto);
+    if (faixa) return { aberta: false, hora, motivo, volta: `hoje ${as(faixa[0])}` };
+    let n = 1; while (!util(hoje + n * DIA)) n++;
+    const v = new Date(hoje + n * DIA), dia = DIAS[v.getUTCDay()] + (n > 6 || motivo || motivoFechado(hoje + DIA) ? `, dia ${doisDigitos(v.getUTCDate())}/${doisDigitos(v.getUTCMonth() + 1)},` : "");
+    return { aberta: false, hora, motivo, volta: `${n === 1 ? "amanhã" : dia} ${as(faixas[0][0])}` };
   }
 
   const CAMPOS = [
