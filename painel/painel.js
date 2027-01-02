@@ -45,10 +45,6 @@
   const placa = (s) => { const p = A.conferirPlaca(s), antiga = p.ok && p.padrao === "antigo"; return { antiga, texto: antiga ? p.placa.slice(0, 3) + "-" + p.placa.slice(3) : p.placa }; };
   const chapa = (s) => { if (!s) return ""; const p = placa(s); return `<span class="chapa ${p.antiga ? "antiga" : ""}">${esc(p.texto)}</span>`; };
   const placaGrande = (s, faixa = "BRASIL", classe = "") => { const p = placa(s); return `<div class="placa ${s ? "" : "vazia"} ${p.antiga ? "antiga" : ""} ${classe}"><i>${faixa}</i><strong>${s ? esc(p.texto) : "– – –"}</strong></div>`; };
-  const TINTA = { prata: "#c5ccd6", branco: "#ffffff", branca: "#ffffff", vermelha: "#e0392c", vermelho: "#e0392c", preto: "#2a2f3a", preta: "#2a2f3a", azul: "#6aa0ff", cinza: "#8e97a5" };
-  const desenho = ({ tipo, cor }) => { const c = TINTA[cor] || "#c5ccd6"; return tipo === "moto"
-    ? `<svg class="desenho" viewBox="0 0 132 52" aria-hidden="true" style="--tinta:${c}"><g fill="none" stroke="#0a1020" stroke-width="5"><circle cx="27" cy="37" r="11.500"/><circle cx="105" cy="37" r="11.500"/></g><path d="M27 37 41 11h-7M66 38h39M78 30l27 7" fill="none" stroke="#e7ebf3" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><path class="pintura" d="M43 17c5-7 15-9 23-6l8 5 21-3c5 0 9 2 11 6l-22 4-8 9H56c-5-3-11-8-13-15z"/><path d="M73 15l23-3c4 0 8 1 10 4l-29 4z" fill="#0a1020"/><path d="M54 32h22l-4 9H59z" fill="#e7ebf3"/></svg>`
-    : `<svg class="desenho" viewBox="0 0 132 52" aria-hidden="true" style="--tinta:${c}"><path class="pintura" d="M4 36c0-8 3-12 11-14l15-3C40 9 49 5 62 5h10c12 0 20 4 29 13l17 3c8 2 11 6 11 13v5c0 2-1 3-3 3H8c-3 0-4-2-4-6z"/><path d="M38 19c7-7 14-10 23-10h3v10zM69 9h4c8 0 15 3 21 10H69z" fill="#0f1a33"/><g fill="#0a1020"><circle cx="33" cy="41" r="9.500"/><circle cx="102" cy="41" r="9.500"/></g><g fill="#c9d1de"><circle cx="33" cy="41" r="4"/><circle cx="102" cy="41" r="4"/></g></svg>`; };
 
   // ---------- avisos, som e modo escuro ----------
   let audio;
@@ -163,7 +159,7 @@
     const f = a.estado.ficha, r = P.resumoDe(a), v = r.veiculo, temCarro = f.placa || v.modelo || (r.pontos.length > 0);
     pintar($("capa"), `<p class="servico">${I[f.servico] || I.fala}<b>${f.servico ? esc(P.servicoDe(a)) : "Novo contato"}</b>${f.papel_cliente ? `<span>${esc(f.papel_cliente)}</span>` : ""}</p>
       <p class="pedido">${esc(r.pedido || "O assistente está começando a conversa.")}</p>
-      ${temCarro ? `<div class="carro">${!f.placa && r.placaPedida ? placaGrande(r.placaPedida, "PEDIU ESTA", "pedida") : placaGrande(f.placa)}<div class="modelo">${v.modelo ? `${desenho(v)}<b>${esc(v.modelo)}</b><span>${esc([v.ano, v.cor].filter(Boolean).join(", "))}</span>` : `<span>${f.placa ? "Modelo ainda não informado" : "Placa ainda não informada"}</span>`}</div>${f.placa ? botaoCopiar(A.conferirPlaca(f.placa).placa, "placa") : ""}</div>` : ""}`);
+      ${temCarro ? `<div class="carro">${!f.placa && r.placaPedida ? placaGrande(r.placaPedida, "PEDIU ESTA", "pedida") : placaGrande(f.placa)}<div class="modelo">${v.modelo ? `<b>${esc(v.modelo)}</b><span>${esc([v.ano, v.cor].filter(Boolean).join(", "))}</span>` : `<span>${f.placa ? "Modelo ainda não informado" : "Placa ainda não informada"}</span>`}</div>${f.placa ? botaoCopiar(A.conferirPlaca(f.placa).placa, "placa") : ""}</div>` : ""}`);
   }
   function abas(a) {
     const docs = a.estado.documentos.length, itens = [["conversa", "Conversa"], ["resumo", "Resumo"], ["documentos", "Documentos", docs ? `${P.resumoDe(a).recebidos}/${docs}` : ""], ["dados", "Dados"], ["notas", "Notas", a.notas.length || ""]], aqui = S.aba === "conversa" ? "resumo" : S.aba;

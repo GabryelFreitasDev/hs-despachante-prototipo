@@ -116,9 +116,8 @@ button.grupo{border:0;border-radius:0;background:none;min-height:44px}button.gru
 #capa{background:var(--capa);color:#fff;padding:16px 20px 20px}
 .servico{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;font-size:14px;white-space:nowrap}.servico span{margin-left:auto;padding:3px 9px 1px;border-radius:7px;background:rgb(255 255 255/.16);font-size:13px;font-weight:600;text-align:right}
 .pedido{margin-top:9px;font-size:20px;line-height:1.28;font-weight:700;letter-spacing:-.005em;text-wrap:pretty}
-.carro{position:relative;display:flex;align-items:center;gap:16px;margin-top:16px}.carro .modelo{flex:1;display:grid;justify-items:start;line-height:1.25}.modelo b{font-size:16px}.modelo span{color:rgb(255 255 255/.86);font-size:14px}
+.carro{position:relative;display:flex;align-items:center;gap:16px;margin-top:16px}.carro .modelo{flex:1;display:grid;justify-items:start;line-height:1.25}.modelo b{font-size:17px;padding-right:30px}.modelo span{color:rgb(255 255 255/.86);font-size:14px}
 .carro .ico{position:absolute;right:-8px;top:-4px;color:rgb(255 255 255/.86)}.carro .ico:hover{background:var(--capa2);color:#fff}
-.desenho{width:104px;height:41px;margin:0 0 5px -3px;stroke:none}.pintura{fill:var(--tinta)}
 .placa{flex:none;width:172px;border:3px solid #0a1020;outline:1px solid rgb(255 255 255/.5);border-radius:9px;background:#fff;color:#10141c;overflow:hidden;text-align:center}
 .placa i{display:block;background:#1a5be0;color:#fff;font-size:11px;font-weight:700;line-height:17px;padding-top:1px;letter-spacing:.08em}.placa strong{display:block;font-size:32px;line-height:1;padding:10px 0 4px;font-weight:800;letter-spacing:.03em;white-space:nowrap}
 .placa.vazia strong{color:#b9c0cc}.placa.antiga{background:#d3d7dd}.placa.antiga i{background:none;color:#10141c}.placa.antiga strong{font-size:28px;padding:12px 0 6px;letter-spacing:.02em}.placa.pedida{border-style:dashed;border-color:#1a5be0;outline-color:#fff}.placa.pedida i{background:#e5edfd;color:#0b3a99}

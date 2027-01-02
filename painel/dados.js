@@ -131,13 +131,10 @@
       const estado = conferido ? "equipe" : !v ? "falta" : a.origem[k]?.de === "documento" ? "documento" : /a confirmar$/.test(v) ? "confirmar" : k === "vistoria" ? "regra" : "cliente";
       return { k, rotulo: p.rotulo, estado, doc: a.origem[k]?.doc, valor: v ? limpar(v).replace(/^Pediu /, "") : conferido ? p.pronto || "Feito" : p.falta || "Falta saber" };
     });
-    for (const [id, valor] of a.informados) if (PRECO[id]) pontos.push({ k: id, rotulo: "Preço já informado", estado: "dito", valor: `${PRECO[id]} ${A.moeda(valor)}` });
+    for (const [id, valor] of a.informados) if (PRECO[id]) pontos.push({ k: id, rotulo: "Preço já informado", estado: "dito", valor: `${PRECO[id]} ${A.moeda(valor).replace(" ", "\u00a0")}` });
     return pontos;
   }
-  function veiculoDe(a) {
-    const [modelo = "", ano = "", cor = ""] = (a.estado.ficha.veiculo || "").split(", "), t = (modelo + " " + a.conversa.passos.map((p) => p.cliente).join(" ")).toLowerCase();
-    return { modelo, ano, cor, tipo: /\bmoto\b|honda cg/.test(t) ? "moto" : "carro" };
-  }
+  function veiculoDe(a) { const [modelo = "", ano = "", cor = ""] = (a.estado.ficha.veiculo || "").split(", "); return { modelo, ano, cor }; }
   function resumoDe(a) {
     const docs = a.estado.documentos, pedida = /^Pediu (\w+)/.exec(a.estado.ficha.escolha_placa || "");
     return { pedido: a.estado.ficha.servico ? PEDIDOS[a.id] : "", pontos: pontosDe(a), veiculo: veiculoDe(a), placaPedida: pedida ? pedida[1] : "", recebidos: docs.filter((d) => d.situacao === "recebido").length, total: docs.length,

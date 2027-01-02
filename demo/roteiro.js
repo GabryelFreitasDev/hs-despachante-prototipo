@@ -61,8 +61,8 @@
         { cliente: "Não, paguei à vista", agente: ["Certo! Agora me manda seu documento pessoal e um comprovante de endereço?"], f: { financiamento: "Não, segundo o cliente" } },
         { cliente: "Segue", docs: ["cnh_renato", "endereco_renato"], agente: ["Recebi os dois! Moto zero não precisa de vistoria.", "Quer escolher a combinação da placa? A taxa do Detran é de {escolha_placa}, e o formato é como ABC1D23."],
           f: { vistoria: "Não precisa" }, d: { [DOC]: "recebido", [END]: "recebido" } },
-        { cliente: "Quero! Pode ser RLM1J88?", agente: ["Anotei! A equipe confirma se essa placa está disponível e te passa o orçamento do emplacamento.", ENCAMINHAR],
-          f: { escolha_placa: "Pediu RLM1J88" }, q: ["Ver se a placa RLM1J88 está disponível", "Montar o orçamento do emplacamento"] },
+        { cliente: "Quero! Pode ser TBR1J88?", agente: ["Anotei! A equipe confirma se essa placa está disponível e te passa o orçamento do emplacamento.", ENCAMINHAR],
+          f: { escolha_placa: "Pediu TBR1J88" }, q: ["Ver se a placa TBR1J88 está disponível", "Montar o orçamento do emplacamento"] },
       ] },
 
     { id: "sonia", chamada: "Meu carro tem débito?",
