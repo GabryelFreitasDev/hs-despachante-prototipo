@@ -1,4 +1,5 @@
-/* Dados fictícios do protótipo do painel: equipe, atendimentos, clientes, grupos de regras e feriados.
+/* Dados fictícios do protótipo do painel: equipe, atendimentos, clientes, grupos de regras, feriados e números da tela Hoje.
+   Também monta o resumo visual (resumoDe): pedido em uma frase, situação de cada ponto e de onde veio cada informação.
    Seis conversas vêm de demo/roteiro.js. As outras estão em EXTRAS, no mesmo formato. Sem tela aqui: teste.mjs confere tudo no Node. */
 (function (g) {
   "use strict";
@@ -74,6 +75,75 @@
   ];
   const FERIADOS = [["2026-12-25", "2027-01-01", "Natal, recesso e Ano-Novo"], ["2027-02-08", "2027-02-09", "Carnaval"], ["2027-03-26", "", "Sexta-feira Santa"], ["2027-04-21", "", "Tiradentes"], ["2027-05-01", "", "Dia do Trabalho"], ["2027-05-10", "", "Aniversário de Maringá"], ["2027-05-27", "", "Corpus Christi"]];
 
+  // Como o assistente fala cada valor. A tela de regras mostra a frase com o preço que está sendo digitado.
+  const EXEMPLOS = {
+    valor_transferencia: "Para veículo do Paraná sem financiamento, fica a partir de {valor_transferencia}, com honorários, taxas e vistoria. O atendente confirma o valor final.",
+    placas_carro: "Se precisar trocar as placas do carro, o par fica em {placas_carro}.",
+    placa_moto: "Se precisar trocar a placa da moto, ela fica em {placa_moto}.",
+    assinatura_digital: "A equipe também faz a assinatura digital da ATPV-e, por {assinatura_digital}.",
+    escolha_placa: "Para escolher a combinação da placa, a taxa do Detran é de {escolha_placa}.",
+    guia: "A emissão das guias custa {guia}, valor fixo para uma ou mais.",
+    cnd_limite: "Como quem vende é empresa e a venda passa de {cnd_limite}, a equipe vai verificar a CND.",
+  };
+
+  // Números inventados para a tela Hoje. Conversas dos últimos 30 dias, por hora: com a equipe atendendo e com a equipe fora (inclui fim de semana).
+  const NUMEROS = {
+    dentro: [0, 0, 0, 0, 0, 0, 0, 0, 15, 22, 20, 9, 0, 15, 17, 14, 12, 0, 0, 0, 0, 0, 0, 0],
+    fora: [1, 0, 0, 0, 0, 0, 2, 8, 3, 3, 4, 6, 9, 2, 2, 2, 2, 8, 9, 10, 8, 5, 3, 1],
+    servicos: [["Transferência", 96], ["Consulta de débitos", 38], ["Primeiro emplacamento", 27], ["Licenciamento", 16], ["2ª via de CRV", 14], ["CNH", 12], ["Outros", 9]],
+    minutosParaAssumir: 9,
+  };
+
+  // ---------- resumo visual ----------
+  // O pedido em uma frase. No sistema, a IA escreve junto com o resumo.
+  const PEDIDOS = {
+    renato: "Comprou uma moto zero e quer emplacar, escolhendo a placa.", helena: "Vendeu um carro da empresa e quer fazer a transferência.",
+    diego: "Quer transferir um carro financiado e pediu para falar com uma pessoa.", camila: "Comprou um carro e quer passar para o nome dela.",
+    gustavo: "Quer renovar a CNH, que venceu no mês passado.", paulo: "O pai perdeu o recibo do carro e precisa da 2ª via.",
+    sonia: "Quer saber se o carro tem débito e já autorizou as guias.", vanessa: "Quer fazer o licenciamento do carro.",
+    claudio: "Quer saber se o carro tem débito e já autorizou as guias.", fabio: "Comprou um carro em Santa Catarina e quer transferir.",
+  };
+  // O que a equipe precisa saber em cada serviço. "feito" liga o ponto à tarefa: marcou a tarefa, o ponto fica conferido.
+  const PONTO = {
+    estado_registro: { rotulo: "Registrado em" },
+    financiamento: { rotulo: "Financiamento", feito: /^consultar.*financiamento/i },
+    debitos: { rotulo: "Débitos", feito: /^(consultar|conferir).*débitos/i, falta: "Falta consultar", pronto: "Consulta feita" },
+    comunicado_venda: { rotulo: "Comunicado de venda", feito: /^conferir.*comunicado/i },
+    assinatura: { rotulo: "Assinatura" },
+    nota_fiscal: { rotulo: "Nota fiscal" },
+    escolha_placa: { rotulo: "Placa escolhida", feito: /placa .*disponível/i },
+    guias: { rotulo: "Guias", feito: /guias$/i },
+    vistoria: { rotulo: "Vistoria", feito: /marcar a vistoria/i, falta: "Falta marcar" },
+  };
+  const PONTOS = {
+    "Transferência de propriedade": ["estado_registro", "financiamento", "debitos", "assinatura", "vistoria"],
+    "Primeiro emplacamento": ["nota_fiscal", "financiamento", "escolha_placa", "vistoria"],
+    "Consulta de débitos": ["estado_registro", "debitos", "guias"],
+    "2ª via de CRV": ["estado_registro", "financiamento", "debitos", "comunicado_venda", "vistoria"],
+  };
+  const PRECO = { valor_transferencia: "Transferência, a partir de", guia: "Guias, por", escolha_placa: "Escolha da placa, por" };
+  const limpar = (v) => String(v).replace(/, (segundo [oa] cliente|a confirmar)$/, "");
+  // estado: documento (lido de um documento), cliente (só o cliente disse), confirmar, regra, equipe (conferido) ou falta
+  function pontosDe(a) {
+    const f = a.estado.ficha, feitas = a.estado.duvidas.filter((_, i) => a.feitas.has(i));
+    const pontos = (PONTOS[f.servico] || []).map((k) => {
+      const p = PONTO[k], v = f[k], conferido = p.feito && feitas.some((t) => p.feito.test(t));
+      const estado = conferido ? "equipe" : !v ? "falta" : a.origem[k]?.de === "documento" ? "documento" : /a confirmar$/.test(v) ? "confirmar" : k === "vistoria" ? "regra" : "cliente";
+      return { k, rotulo: p.rotulo, estado, doc: a.origem[k]?.doc, valor: v ? limpar(v).replace(/^Pediu /, "") : conferido ? p.pronto || "Feito" : p.falta || "Falta saber" };
+    });
+    for (const [id, valor] of a.informados) if (PRECO[id]) pontos.push({ k: id, rotulo: "Preço já informado", estado: "dito", valor: `${PRECO[id]} ${A.moeda(valor)}` });
+    return pontos;
+  }
+  function veiculoDe(a) {
+    const [modelo = "", ano = "", cor = ""] = (a.estado.ficha.veiculo || "").split(", "), t = (modelo + " " + a.conversa.passos.map((p) => p.cliente).join(" ")).toLowerCase();
+    return { modelo, ano, cor, tipo: /\bmoto\b|honda cg/.test(t) ? "moto" : "carro" };
+  }
+  function resumoDe(a) {
+    const docs = a.estado.documentos, pedida = /^Pediu (\w+)/.exec(a.estado.ficha.escolha_placa || "");
+    return { pedido: a.estado.ficha.servico ? PEDIDOS[a.id] : "", pontos: pontosDe(a), veiculo: veiculoDe(a), placaPedida: pedida ? pedida[1] : "", recebidos: docs.filter((d) => d.situacao === "recebido").length, total: docs.length,
+      tarefas: a.estado.duvidas.map((texto, i) => ({ i, texto, feita: a.feitas.has(i) })) };
+  }
+
   const CURTO = { "Transferência de propriedade": "Transferência" };
   const nomeDe = (a) => a.estado.ficha.nome_cliente || a.perfil;
   const servicoDe = (a) => { const s = a.estado.ficha.servico || ""; return CURTO[s] || s || "Ainda sem serviço"; };
@@ -83,19 +153,24 @@
   function falar(a, m) { a.msgs.push(m); return m; }
   const passoAtual = (a) => a.conversa.passos[a.passo];
   function clienteFala(a, t) { const p = passoAtual(a); a.falou = a.passo; return falar(a, { de: "cliente", texto: p.cliente, docs: p.docs || [], audio: p.audio, t }); }
+  const SO_CLIENTE = new Set(["servico", "papel_cliente", "financiamento", "vistoria"]); // nunca vêm de documento
   // Aplica o passo e devolve as mensagens do assistente. No último, o atendimento entra na fila.
   function assistenteFala(a, t, regras) {
     const p = passoAtual(a), fim = a.passo === a.conversa.passos.length - 1, pr = preencher(regras);
     a.estado = aplicar(a.estado, { ...a.conversa, resumo: a.conversa.resumo || "" }, a.passo, pr);
     // Liga cada documento recebido à imagem enviada, na mesma ordem do roteiro
     Object.entries(p.d || {}).filter(([, s]) => s === "recebido").forEach(([nome], i) => { if (p.docs?.[i]) a.imagens[nome] = p.docs[i]; });
+    Object.entries(p.d || {}).forEach(([nome, s]) => { if (s === "recebido") a.chegou[nome] = t; });
+    // Guarda de onde veio cada informação e quais preços o cliente já ouviu
+    for (const k of Object.keys(p.f || {})) a.origem[k] = p.docs && !SO_CLIENTE.has(k) ? { de: "documento", doc: p.docs[0] } : { de: "cliente" };
+    for (const [, id] of p.agente.join(" ").matchAll(/\{(\w+)\}/g)) a.informados.set(id, regras.find((r) => r.id === id).valor);
     const novas = p.agente.map((texto) => falar(a, { de: "assistente", texto: pr(texto), docs: [], t }));
     a.passo++;
     if (fim) { a.situacao = "fila"; a.desde = t; novas.push(falar(a, { de: "aviso", texto: "O assistente passou o atendimento para a equipe.", t })); }
     return novas;
   }
   function montar(f, regras) {
-    const a = { id: f.id, perfil: f.perfil, fone: f.fone, conversa: conversa(f.id), passo: 0, situacao: "assistente", com: null, desde: INICIO, msgs: [], estado: A.estadoInicial(), imagens: {}, feitas: new Set(f.feitas), novas: f.novas || 0, notas: (f.notas || []).map((n) => ({ ...n, t: INICIO - n.ha * MIN })), rascunho: "", vistos: null };
+    const a = { id: f.id, perfil: f.perfil, fone: f.fone, conversa: conversa(f.id), passo: 0, situacao: "assistente", com: null, desde: INICIO, msgs: [], estado: A.estadoInicial(), imagens: {}, chegou: {}, origem: {}, informados: new Map(), feitas: new Set(f.feitas), novas: f.novas || 0, notas: (f.notas || []).map((n) => ({ ...n, t: INICIO - n.ha * MIN })), rascunho: "", vistos: null };
     for (const ha of f.quando) { clienteFala(a, INICIO - ha * MIN); assistenteFala(a, INICIO - ha * MIN + MIN / 2, regras); }
     if (f.lembrete) { falar(a, { de: "aviso", texto: "Sem resposta há 2 horas. O assistente lembra uma vez, no mesmo dia.", t: INICIO - f.lembrete.ha * MIN }); falar(a, { de: "assistente", texto: f.lembrete.texto, docs: [], t: INICIO - f.lembrete.ha * MIN }); }
     if (f.com) {
@@ -110,5 +185,5 @@
     return a;
   }
 
-  g.Painel = { EQUIPE, INICIO, MIN, EXTRAS, FICHAS, HISTORICO, GRUPOS, FERIADOS, nomeDe, servicoDe, falar, clienteFala, assistenteFala, montar, conversa };
+  g.Painel = { EQUIPE, INICIO, MIN, EXTRAS, FICHAS, HISTORICO, GRUPOS, FERIADOS, EXEMPLOS, NUMEROS, PEDIDOS, nomeDe, servicoDe, falar, clienteFala, assistenteFala, montar, conversa, resumoDe, pontosDe };
 })(globalThis);
